@@ -2,3 +2,4 @@ logs/
 workspace/
 __pycache__/
 .env
+agent_config.yaml
