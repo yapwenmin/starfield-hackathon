@@ -1,0 +1,6 @@
+{"stages": [
+  {"name": "add", "spec": "Create calc.py with add(a,b).",
+   "test_cmd": "python -c \"from calc import add; assert add(2,3)==5\""},
+  {"name": "mul", "spec": "Add mul(a,b) to calc.py. Keep add working.",
+   "test_cmd": "python -c \"from calc import add,mul; assert mul(2,3)==6 and add(1,1)==2\""}
+]}
