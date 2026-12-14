@@ -11,6 +11,7 @@ band fills during one dark-factory run.
 | [dispatch/](dispatch/) | The one message that starts a run: [toy](dispatch/toy.md) for practice, [exposure](dispatch/exposure.md) for the submitted run |
 | [templates/](templates/) | Drafts of the submission's README.md and FACTORY.md (fill the TODOs from the real run) |
 | [scripts/new-result-repo.sh](scripts/new-result-repo.sh) | Creates a fresh result repo with mandates and docs committed |
+| [scripts/new-seat-configs.ps1](scripts/new-seat-configs.ps1) | Creates an empty Claude Code config folder per seat (`-Fresh` empties practice memory before the submitted run) |
 | [tools/check_mandates.py](tools/check_mandates.py) | Runs the event's gate-1/gate-4 mandate checks against every track's vocabulary |
 | [tools/room_stats.py](tools/room_stats.py) | Reads a downloaded room and git log like a teamwork judge: share per seat, @handle pairs, authors, delivery time |
 

@@ -8,7 +8,9 @@ commit this file, so the history shows where we are.
 - [ ] WSL2 Ubuntu running; Docker Desktop with WSL integration (`docker run hello-world` in WSL)
 - [ ] Python 3.12+ in WSL; harness venv installed; `python -m harness --help` works
 - [ ] Band Desktop installed, CLI + coding-agent plugin, readiness checks green
-- [ ] Seats isolated from personal Claude config (clean `CLAUDE_CONFIG_DIR` or Docker Sandbox)
+- [ ] Seat config folders created: `scripts\new-seat-configs.ps1`
+- [ ] In Band Desktop, each seat's env has `CLAUDE_CONFIG_DIR=%USERPROFILE%\band-seats\<seat>`, and each seat is signed in
+- [ ] Each seat, asked to list loaded skills, plugins, CLAUDE.md and memory, answers "none"
 - [ ] First isolated `harness run` timed (it is slow the first time)
 
 ## 2. Factory setup (Dec 15)
@@ -27,7 +29,8 @@ commit this file, so the history shows where we are.
 
 ## 4. Submitted run (Dec 17–19)
 
-- [ ] Fresh room, fresh repo (`scripts/new-result-repo.sh <WS> result`), memory empty
+- [ ] Seat memory emptied: `scripts\new-seat-configs.ps1 -Fresh`, then sign seats in again
+- [ ] Fresh room, fresh repo (`scripts/new-result-repo.sh <WS> result`)
 - [ ] One dispatch from `dispatch/exposure.md`; nothing sent afterwards
 - [ ] Lead's final report posted; stages reached: __
 - [ ] Room downloaded (full session) as `room.json`; read through for credentials

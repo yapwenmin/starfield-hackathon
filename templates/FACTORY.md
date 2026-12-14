@@ -27,8 +27,10 @@ check it matches `usage.json`.
    and **Checker**. Paste each mandate file as that seat's standing instructions. Give each
    seat its own git `user.name` / `user.email`, and the absolute path of the result
    repository as its working directory.
-3. Empty every seat's saved memory. Nothing outside `mandates/` may give a seat standing
-   instructions (no global CLAUDE.md / AGENTS.md, skills or plugins).
+3. Give every seat its own empty Claude Code config folder (`CLAUDE_CONFIG_DIR`, created
+   fresh before the submitted run), so no seat loads personal skills, plugins, settings,
+   CLAUDE.md or saved memory. Nothing outside `mandates/` gives a seat standing
+   instructions.
 4. Create one room, add all four seats, confirm each answers an `@handle` message.
 5. Paste one job (ours: [`dispatch/exposure.md`] in our factory kit). Send nothing else.
 
