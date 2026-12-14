@@ -3,7 +3,7 @@
 Paste the block below into the fresh room, addressed to the Lead seat, once. It is the only
 human input of the run. Send nothing after it: no "looks good", no hints, no second
 dispatch. Replace `<WORKSPACE>` with the absolute path that holds both
-`starfield-buildathon-2026/` and `band-work/`.
+`starfield-buildathon-2026/` and `band-work/`, and `<KIT>` with this kit's absolute path.
 
 Before pasting:
 
@@ -23,8 +23,9 @@ Result repository: <WORKSPACE>/band-work/result
 Specs: <WORKSPACE>/starfield-buildathon-2026/challenges/exposure/spec/stage-1.md to stage-4.md
 Stage N's simulator: <WORKSPACE>/starfield-buildathon-2026/challenges/exposure/test/world_N.py
 (open it only when stage N starts; held.py turns a loss into a score)
-Event checks: from the challenge package, with its venv active:
-  python -m harness run --track exposure --repo <WORKSPACE>/band-work/result --stage N --out <WORKSPACE>/band-work/checks/<new-name>
+Event checks (use absolute paths and a new --out folder each time):
+  <KIT>/scripts/harness.sh run --track exposure --repo <WORKSPACE>/band-work/result --stage N --out <WORKSPACE>/band-work/checks/<new-name>
+  (seats running on Windows: <KIT>\scripts\harness.cmd with the same arguments; it runs the harness in WSL)
   add --mode isolated for a stage's final verdict
 
 Build each stage from its own spec, starting from the previous stage's folder. Do not open

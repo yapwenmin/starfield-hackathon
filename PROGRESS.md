@@ -5,10 +5,11 @@ commit this file, so the history shows where we are.
 
 ## 1. Environment (Dec 14–15)
 
-- [ ] WSL2 Ubuntu running; Docker Desktop with WSL integration (`docker run hello-world` in WSL)
-- [ ] Python 3.12+ in WSL; harness venv installed; `python -m harness --help` works
+- [x] WSL2 Ubuntu running
+- [ ] Docker Desktop installed with WSL integration (`docker run hello-world` in WSL)
+- [x] Python 3.12+ in WSL; harness venv at `~/.venvs/band`; `scripts\harness.cmd --help` works
 - [ ] Band Desktop installed, CLI + coding-agent plugin, readiness checks green
-- [ ] Seat config folders created: `scripts\new-seat-configs.ps1`
+- [x] Seat config folders created: `scripts\new-seat-configs.ps1`
 - [ ] In Band Desktop, each seat's env has `CLAUDE_CONFIG_DIR=%USERPROFILE%\band-seats\<seat>`, and each seat is signed in
 - [ ] Each seat, asked to list loaded skills, plugins, CLAUDE.md and memory, answers "none"
 - [ ] First isolated `harness run` timed (it is slow the first time)
@@ -50,3 +51,4 @@ commit this file, so the history shows where we are.
 | Date | What happened |
 |---|---|
 | 2026-12-14 | Kit built: mandates, dispatch prompts, templates, setup script, checking tools |
+| 2026-12-14 | Harness venv in WSL; seat config folders in `%USERPROFILE%\band-seats`; toy repo at `band-work\toy-result`; filled toy dispatch at `band-work\DISPATCH-toy.txt` |
