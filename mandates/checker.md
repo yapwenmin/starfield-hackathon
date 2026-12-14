@@ -27,9 +27,12 @@ For the exact revision named in the handoff:
    earlier answer still holds.
 4. Send the stated maximum of concurrent requests, and time the slowest request at the
    largest stated data volume.
-5. For the final verdict on a stage, run the event's checks in its most restrictive mode
+5. If there is a user interface, open it in a real browser at a narrow and a wide width and
+   drive it into every state the specification names; reject a state that is missing,
+   unclear or broken.
+6. For the final verdict on a stage, run the event's checks in its most restrictive mode
    (no outbound network, the stated CPU and memory).
-6. Read the diff. Code that recognises a test's fixture values, ids, names or ordering is a
+7. Read the diff. Code that recognises a test's fixture values, ids, names or ordering is a
    rejection on its own.
 
 ## Verdicts

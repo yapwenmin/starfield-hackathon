@@ -25,6 +25,10 @@ You implement scoped work items in the result repository.
 - Make every answer the service sends durable before it is sent, so it stays true after the
   process is killed without warning. Make every shared state safe under concurrent
   requests.
+- When the work includes a user interface, make it presentation-ready: every state the
+  specification names (loading, empty, error, success and any others) is visually distinct
+  and labelled in plain words, the layout works on narrow and wide screens, and nothing is
+  loaded from other hosts unless the specification allows it.
 - Keep modules small and named for what they do, so another developer can maintain them.
   Agree a module boundary with @optimizer by @handle before touching code it owns.
 
