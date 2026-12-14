@@ -7,18 +7,22 @@
 # Each seat:
 # - runs Claude Code in Band's bare mode: no personal settings, skills, plugins, CLAUDE.md
 #   or saved memory, so its mandate is its only standing instruction;
-# - authenticates with the API key through scripts\seat-claude.cmd, which sets the key for
-#   the seat process only;
+# - starts through scripts\seats\<seat>.cmd, which sets its own git author and committer,
+#   then scripts\seat-claude.cmd, which sets the API key for the seat process only (Band's
+#   --git-author-* flags apply only to Docker-hosted runtimes, so they are not used);
 # - has its mandate live-linked from mandates\<seat>.md, the model and effort that mandate
-#   declares, its own git author, and its own Band scope.
+#   declares, and its own Band scope.
+# Existing seats switch to their launcher with:
+#   band runtime template set --as <owner>/<seat> --spawn-command <kit>\scripts\seats\<seat>.cmd
 # Seats that already exist are reported and left as they are.
 param(
     [Parameter(Mandatory = $true)][string]$Workdir,
     [string]$Kit = (Split-Path -Parent $PSScriptRoot)
 )
 
-$launcher = Join-Path $Kit "scripts\seat-claude.cmd"
 foreach ($handle in "lead", "builder", "optimizer", "checker") {
+    # scripts\seats\<handle>.cmd sets the seat's git author, then runs seat-claude.cmd.
+    $launcher = Join-Path $Kit "scripts\seats\$handle.cmd"
     $mandate = Join-Path $Kit "mandates\$handle.md"
     $text = Get-Content $mandate -Raw
     $model = [regex]::Match($text, '(?m)^Model:\s*(\S+)').Groups[1].Value
@@ -30,8 +34,7 @@ foreach ($handle in "lead", "builder", "optimizer", "checker") {
         --description "$name seat of our dark-factory band" --cwd $Workdir `
         --transport claude-code-cli --spawn-command $launcher `
         --runtime-model $model --runtime-effort $effort --claude-context-mode bare `
-        --instructions-file $mandate `
-        --git-author-name "$name (band seat)" --git-author-email "$handle@seats.invalid" 2>&1 | Out-String
+        --instructions-file $mandate 2>&1 | Out-String
     if ($LASTEXITCODE -eq 0) { "$name created: $model, effort $effort" }
     else { "$name not created: " + ($out.Trim() -split "`n" | Select-Object -Last 1) }
 }

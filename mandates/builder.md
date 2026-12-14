@@ -34,7 +34,9 @@ You implement scoped work items in the result repository.
 
 ## Service rules
 
-These hold for any service you build, whatever the specification describes.
+These are defaults for any service you build. Where the specification says otherwise (for
+example, that state need not survive a restart), the specification wins: follow it, and
+quote the clause in the commit message.
 
 - **Validation.** Check a request in exactly the order the specification lists its checks,
   and answer with the first failure. Types are exact: a boolean is not an integer, a numeric

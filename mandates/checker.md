@@ -41,7 +41,8 @@ For the exact revision named in the handoff:
 3. Kill the container without warning (`docker kill`, never a graceful stop) in the middle
    of a burst of changes, start the same container again, and confirm that every answer it
    sent before the kill still holds and every repeated request still returns its first
-   response. Time the start-up against the stated limit with the largest data volume on disk.
+   response. If the specification says state does not survive a restart, confirm instead
+   that it restarts exactly as the specification says. Time the start-up against the stated limit with the largest data volume on disk.
 4. Hold the stated maximum of requests in flight at once (release them together, mixing
    reads and changes), and check the final state against your reference model. Load every
    stated maximum at once and time the slowest request of every kind, including reads of

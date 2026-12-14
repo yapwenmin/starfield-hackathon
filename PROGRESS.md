@@ -27,6 +27,7 @@ commit this file, so the history shows where we are.
 - [ ] `harness check --track toy` clean; `tools/room_stats.py` shows reciprocal @handles and 2+ stage authors
 - [ ] `python tools\usage_win.py <toy-result> --out ...` counts the seats' sessions (proves bare-mode seats leave logs that usage.json can read)
 - [ ] Mandate fixes from what went wrong (note them in FACTORY.md "What we tried that failed")
+- [ ] After the toy run: switch each seat to `scripts\seats\<seat>.cmd` (`band runtime template set --as yapwenmin/<seat> --spawn-command ...`) so commits carry per-seat authors; confirm with one commit per seat
 - [ ] Toy run 2 (optional) confirms the fixes
 
 ## 4. Submitted run (Dec 17–19)
@@ -56,3 +57,4 @@ commit this file, so the history shows where we are.
 | 2026-12-15 | Docker WSL integration on. Band preflight green: `band plugin install` could not drive the npm `claude`, so installed by hand from `%LOCALAPPDATA%\Band`: `claude plugin marketplace add ./claude-plugin-marketplace` then `claude plugin install band-peer@jam`. First isolated toy run on the scaffold: 917 s |
 | 2026-12-15 | Claude Code updated 2.1.37 → 2.1.346 (Band needs `--bare` and the `auto` permission mode). Lead switched to Sonnet. Tutorial agents (planner/builder/reviewer) deleted to free `@builder`. Four seats created in bare mode with an API key; `agent_config.yaml` keys are now dead |
 | 2026-12-15 | Mandates hardened from a backend review (validation order and strict types, flushed durability, retry responses in the same commit, one writer, append-only history, versioned formats, anytime search with validator guard, checker's reference model, kill/concurrency/volume tests). Second isolated run 47 s (runner cached). Added `tools/usage_win.py`, `scripts/verify-submission.sh` |
+| 2026-12-15 | Toy run 1 in progress. Gate 2 handshake passed (Lead↔Checker). Findings so far: all commits carried one git author (Band's `--git-author-*` is Docker-only) → per-seat launchers `scripts\seats\*.cmd`; the new durability default clashed with a spec allowing memory-only state (Lead resolved it from the clause) → mandates now say the spec beats a default. Spend $2.54 during stage 1 |

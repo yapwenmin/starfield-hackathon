@@ -23,6 +23,15 @@ if not exist "%KEYFILE%" (
 )
 set /p ANTHROPIC_API_KEY=<"%KEYFILE%"
 
+rem A seat launcher in scripts\seats\ names the seat, so its commits carry its own author.
+rem (Band's --git-author-* flags apply only to Docker-hosted runtimes, not host-native ones.)
+if defined SEAT_NAME (
+  set "GIT_AUTHOR_NAME=%SEAT_NAME% (band seat)"
+  set "GIT_AUTHOR_EMAIL=%SEAT_HANDLE%@seats.invalid"
+  set "GIT_COMMITTER_NAME=%SEAT_NAME% (band seat)"
+  set "GIT_COMMITTER_EMAIL=%SEAT_HANDLE%@seats.invalid"
+)
+
 :run
 if defined APPDATA (
   call "%APPDATA%\npm\claude.cmd" %*
