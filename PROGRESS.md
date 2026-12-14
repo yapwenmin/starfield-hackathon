@@ -1,6 +1,6 @@
 # Progress
 
-Deadline: **Mon 21 Dec 2026, 17:00 UTC** (18:00 Warsaw). Tick items as they are done and
+Our deadline: **end of Wed 16 Dec 2026, Thu 17 at the latest.** Official deadline Mon 21 Dec, 17:00 UTC (buffer only). Tick items as they are done and
 commit this file, so the history shows where we are.
 
 ## 1. Environment (Dec 14–15)
@@ -21,7 +21,7 @@ commit this file, so the history shows where we are.
 - [x] Each seat has its own git identity
 - [x] `python tools/check_mandates.py` passes
 
-## 3. Toy rehearsal (Dec 15–16)
+## 3. Toy rehearsal (Tue 15; stop after stage 2)
 
 - [ ] Toy run 1: dispatch from `dispatch/toy.md`, room downloaded as `room.json`
 - [ ] `harness check --track toy` clean; `tools/room_stats.py` shows reciprocal @handles and 2+ stage authors
@@ -30,7 +30,7 @@ commit this file, so the history shows where we are.
 - [ ] After the toy run: switch each seat to `scripts\seats\<seat>.cmd` (`band runtime template set --as yapwenmin/<seat> --spawn-command ...`) so commits carry per-seat authors; confirm with one commit per seat
 - [ ] Toy run 2 (optional) confirms the fixes
 
-## 4. Submitted run (Dec 17–19)
+## 4. Submitted run (Wed 16, start in the morning)
 
 - [ ] Seat memory emptied: `scripts\new-seat-configs.ps1 -Fresh`, then sign seats in again
 - [ ] Fresh room, fresh repo (`scripts/new-result-repo.sh <WS> result`)
@@ -39,7 +39,7 @@ commit this file, so the history shows where we are.
 - [ ] Room downloaded (full session) as `room.json`; read through for credentials
 - [ ] `python tools\usage_win.py <result> --out <result>\usage.json` (Windows Python; the WSL harness cannot see the seats' logs); "counted" lines list only seat sessions
 
-## 5. Submission (Dec 19–20)
+## 5. Submission (Wed 16 evening, Thu 17 at the latest)
 
 - [ ] FACTORY.md and README.md TODOs replaced with real numbers from the run
 - [ ] Pushed to a public GitHub repo; `scripts/verify-submission.sh <url>` passes (check, placeholders, secrets, room stats, isolated run of every folder)
