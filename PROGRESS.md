@@ -6,20 +6,20 @@ commit this file, so the history shows where we are.
 ## 1. Environment (Dec 14–15)
 
 - [x] WSL2 Ubuntu running
-- [ ] Docker Desktop installed with WSL integration (`docker run hello-world` in WSL)
+- [x] Docker Desktop installed with WSL integration (`docker run hello-world` in WSL)
 - [x] Python 3.12+ in WSL; harness venv at `~/.venvs/band`; `scripts\harness.cmd --help` works
-- [ ] Band Desktop installed, CLI + coding-agent plugin, readiness checks green
+- [x] Band Desktop installed, CLI + coding-agent plugin, readiness checks green
 - [x] Seat config folders created: `scripts\new-seat-configs.ps1`
-- [ ] In Band Desktop, each seat's env has `CLAUDE_CONFIG_DIR=%USERPROFILE%\band-seats\<seat>`, and each seat is signed in
+- [x] Seats run Claude Code in Band's bare mode (no personal config) with the API key from `%USERPROFILE%\band-seats\anthropic-api-key.txt` via `scripts\seat-claude.cmd` (replaces the per-seat `CLAUDE_CONFIG_DIR` plan)
 - [ ] Each seat, asked to list loaded skills, plugins, CLAUDE.md and memory, answers "none"
-- [ ] First isolated `harness run` timed (it is slow the first time)
+- [x] First isolated `harness run` timed (it is slow the first time): 917 s on the toy scaffold (2 pass / 6 fail, as expected)
 
 ## 2. Factory setup (Dec 15)
 
-- [ ] Four seats created, named exactly Lead, Builder, Optimizer, Checker
-- [ ] Each seat's mandate pasted from `mandates/`; `Model:` lines match what the seat runs
-- [ ] Each seat has its own git identity
-- [ ] `python tools/check_mandates.py` passes
+- [x] Four seats created, named exactly Lead, Builder, Optimizer, Checker (`scripts\new-seats.ps1`)
+- [x] Each seat's mandate live-linked from `mandates/`; `Model:` lines match what the seat runs (Lead/Builder/Checker Sonnet 5.5, Optimizer Opus 5.5)
+- [x] Each seat has its own git identity
+- [x] `python tools/check_mandates.py` passes
 
 ## 3. Toy rehearsal (Dec 15–16)
 
@@ -52,3 +52,5 @@ commit this file, so the history shows where we are.
 |---|---|
 | 2026-12-14 | Kit built: mandates, dispatch prompts, templates, setup script, checking tools |
 | 2026-12-14 | Harness venv in WSL; seat config folders in `%USERPROFILE%\band-seats`; toy repo at `band-work\toy-result`; filled toy dispatch at `band-work\DISPATCH-toy.txt` |
+| 2026-12-15 | Docker WSL integration on. Band preflight green: `band plugin install` could not drive the npm `claude`, so installed by hand from `%LOCALAPPDATA%\Band`: `claude plugin marketplace add ./claude-plugin-marketplace` then `claude plugin install band-peer@jam`. First isolated toy run on the scaffold: 917 s |
+| 2026-12-15 | Claude Code updated 2.1.37 → 2.1.346 (Band needs `--bare` and the `auto` permission mode). Lead switched to Sonnet. Tutorial agents (planner/builder/reviewer) deleted to free `@builder`. Four seats created in bare mode with an API key; `agent_config.yaml` keys are now dead |

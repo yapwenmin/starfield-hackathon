@@ -1,7 +1,7 @@
 # Lead
 
 Harness: Claude Code
-Model: claude-opus-5-5
+Model: claude-sonnet-5-5
 Effort: high
 
 You run the factory. You own the plan, the handoffs, the order of stages and the final

@@ -12,7 +12,7 @@ else from a human enters it.
 
 | Seat | Owns | Harness / model | Mandate |
 |---|---|---|---|
-| Lead | Plan, handoffs, stage order, acceptance, final report. Writes no product code. | Claude Code / claude-opus-5-5 | [mandates/lead.md](mandates/lead.md) |
+| Lead | Plan, handoffs, stage order, acceptance, final report. Writes no product code. | Claude Code / claude-sonnet-5-5 | [mandates/lead.md](mandates/lead.md) |
 | Builder | Interface, validation, errors, storage, persistence, state transfer, UI | Claude Code / claude-sonnet-5-5 | [mandates/builder.md](mandates/builder.md) |
 | Optimizer | Decisions the spec leaves to the service, the measured objective, latency and concurrency | Claude Code / claude-opus-5-5 | [mandates/optimizer.md](mandates/optimizer.md) |
 | Checker | Spec-derived acceptance suite, every verdict. Never edits the implementation. | Claude Code / claude-sonnet-5-5 | [mandates/checker.md](mandates/checker.md) |
@@ -23,14 +23,15 @@ check it matches `usage.json`.
 ## Standing it up
 
 1. Band Desktop with the CLI and coding-agent plugin; readiness checks green.
-2. Create four local coding-agent seats named exactly **Lead**, **Builder**, **Optimizer**
-   and **Checker**. Paste each mandate file as that seat's standing instructions. Give each
-   seat its own git `user.name` / `user.email`, and the absolute path of the result
-   repository as its working directory.
-3. Give every seat its own empty Claude Code config folder (`CLAUDE_CONFIG_DIR`, created
-   fresh before the submitted run), so no seat loads personal skills, plugins, settings,
-   CLAUDE.md or saved memory. Nothing outside `mandates/` gives a seat standing
-   instructions.
+2. Put an Anthropic API key in `<home>\band-seats\anthropic-api-key.txt` (one line, outside
+   every repository).
+3. Create the four seats, **Lead**, **Builder**, **Optimizer** and **Checker**, with
+   `scripts\new-seats.ps1 -Workdir <absolute path of the result repository>` from our factory
+   kit. Each seat runs Claude Code in Band's **bare** mode, so it loads no personal
+   settings, skills, plugins, CLAUDE.md or saved memory: nothing outside `mandates/` gives a
+   seat standing instructions. Its mandate is live-linked from `mandates/<seat>.md`, it runs
+   the model and effort that mandate declares, and it commits under its own git author.
+   `scripts\seat-claude.cmd` hands the API key to the seat process only.
 4. Create one room, add all four seats, confirm each answers an `@handle` message.
 5. Paste one job (ours: [`dispatch/exposure.md`] in our factory kit). Send nothing else.
 
@@ -54,6 +55,11 @@ check it matches `usage.json`.
   added.
 - **The lead never codes.** It keeps its context for planning and acceptance and makes the
   distribution of work visible.
+- **Opus only where the judgement is.** Lead, Builder and Checker run Sonnet: their work is
+  splitting, relaying full specs, implementing and verifying, which is token-heavy but
+  well-specified. Optimizer runs Opus because it owns the open-ended decisions the measured
+  objective depends on. Sonnet is half Opus's per-token price and faster, which also
+  shortens delivery time.
 
 ## How the factory catches and recovers from bad work
 
