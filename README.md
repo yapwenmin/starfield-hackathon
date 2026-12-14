@@ -6,6 +6,7 @@ band fills during one dark-factory run.
 
 | Path | What it is |
 |---|---|
+| [PROGRESS.md](PROGRESS.md) | Dated checklist from setup to submission: **start here** |
 | [mandates/](mandates/) | Generic standing instructions for the four seats: Lead, Builder, Optimizer, Checker |
 | [dispatch/](dispatch/) | The one message that starts a run: [toy](dispatch/toy.md) for practice, [exposure](dispatch/exposure.md) for the submitted run |
 | [templates/](templates/) | Drafts of the submission's README.md and FACTORY.md (fill the TODOs from the real run) |
