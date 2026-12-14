@@ -38,10 +38,21 @@ python <KIT>/tools/room_stats.py <WORKSPACE>/band-work/toy-result
 # 3. The submitted run: fresh room, fresh repo, empty memory, one dispatch, no steering
 <KIT>/scripts/new-result-repo.sh <WORKSPACE> result
 #    paste dispatch/exposure.md, wait for Lead's final report, download the room, then:
-python -m harness usage <WORKSPACE> --out <WORKSPACE>/band-work/result/usage.json
 python -m harness check <WORKSPACE>/band-work/result --track exposure
 python -m harness run --track exposure --repo <WORKSPACE>/band-work/result --all --mode isolated
+
+# 4. Token usage: seats run Claude Code on Windows, so read their logs with Windows Python
+#    (from WSL the harness only sees /root). In PowerShell, from this kit:
+python tools\usage_win.py C:\Users\<you>\band-work\result --out C:\Users\<you>\band-work\result\usage.json
+
+# 5. After pushing the public repo: check it from a fresh clone, as a judge would
+<KIT>/scripts/verify-submission.sh https://github.com/<owner>/<repo>.git
 ```
+
+Seats are created with `scripts\new-seats.ps1` (Band bare mode, API key via
+`scripts\seat-claude.cmd`, mandates live-linked). Do not run `docker system prune` before
+the submitted run: the first isolated check reinstalls its runner and takes ~15 min instead
+of under a minute.
 
 Never commit into `stage-N/` yourself, never rewrite the result repo's history, and keep
 `agent_config.yaml` (BAND keys) out of every repository.

@@ -31,8 +31,10 @@ report. You write no product code and you change no product file.
 
 ## Splitting the work
 
-Read the whole specification first. Split it into work items with one owner each, so that
-more than one seat writes code and each seat's work can be traced to a handoff:
+Read the whole specification first. When a stage restates or changes a rule from an earlier
+stage, make each changed rule its own work item, and have @checker rerun the earlier
+stages' suites against it. Split the specification into work items with one owner each, so
+that more than one seat writes code and each seat's work can be traced to a handoff:
 
 - @builder owns the interface: requests, validation, errors, authorisation, storage,
   persistence across restarts, state transfer, and any user interface.

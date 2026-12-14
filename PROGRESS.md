@@ -25,6 +25,7 @@ commit this file, so the history shows where we are.
 
 - [ ] Toy run 1: dispatch from `dispatch/toy.md`, room downloaded as `room.json`
 - [ ] `harness check --track toy` clean; `tools/room_stats.py` shows reciprocal @handles and 2+ stage authors
+- [ ] `python tools\usage_win.py <toy-result> --out ...` counts the seats' sessions (proves bare-mode seats leave logs that usage.json can read)
 - [ ] Mandate fixes from what went wrong (note them in FACTORY.md "What we tried that failed")
 - [ ] Toy run 2 (optional) confirms the fixes
 
@@ -35,13 +36,13 @@ commit this file, so the history shows where we are.
 - [ ] One dispatch from `dispatch/exposure.md`; nothing sent afterwards
 - [ ] Lead's final report posted; stages reached: __
 - [ ] Room downloaded (full session) as `room.json`; read through for credentials
-- [ ] `harness usage` → `usage.json`
+- [ ] `python tools\usage_win.py <result> --out <result>\usage.json` (Windows Python; the WSL harness cannot see the seats' logs); "counted" lines list only seat sessions
 
 ## 5. Submission (Dec 19–20)
 
 - [ ] FACTORY.md and README.md TODOs replaced with real numbers from the run
-- [ ] Pushed to a public GitHub repo; fresh clone passes `harness check --track exposure`
-- [ ] Fresh clone: `harness run --all --mode isolated`; each RUN.md followed by hand; UI used
+- [ ] Pushed to a public GitHub repo; `scripts/verify-submission.sh <url>` passes (check, placeholders, secrets, room stats, isolated run of every folder)
+- [ ] Each RUN.md followed by hand from a clean container; UI used at a narrow and a wide width
 - [ ] Video (≤5 min, recorded in Band Desktop/console: room, handoff, result)
 - [ ] Presentation
 - [ ] Submitted URL + video + presentation; receipt kept
@@ -54,3 +55,4 @@ commit this file, so the history shows where we are.
 | 2026-12-14 | Harness venv in WSL; seat config folders in `%USERPROFILE%\band-seats`; toy repo at `band-work\toy-result`; filled toy dispatch at `band-work\DISPATCH-toy.txt` |
 | 2026-12-15 | Docker WSL integration on. Band preflight green: `band plugin install` could not drive the npm `claude`, so installed by hand from `%LOCALAPPDATA%\Band`: `claude plugin marketplace add ./claude-plugin-marketplace` then `claude plugin install band-peer@jam`. First isolated toy run on the scaffold: 917 s |
 | 2026-12-15 | Claude Code updated 2.1.37 → 2.1.346 (Band needs `--bare` and the `auto` permission mode). Lead switched to Sonnet. Tutorial agents (planner/builder/reviewer) deleted to free `@builder`. Four seats created in bare mode with an API key; `agent_config.yaml` keys are now dead |
+| 2026-12-15 | Mandates hardened from a backend review (validation order and strict types, flushed durability, retry responses in the same commit, one writer, append-only history, versioned formats, anytime search with validator guard, checker's reference model, kill/concurrency/volume tests). Second isolated run 47 s (runner cached). Added `tools/usage_win.py`, `scripts/verify-submission.sh` |

@@ -23,13 +23,25 @@ and the service's resource limits.
   before-and-after table in the room. Never tune to one seed.
 - Keep the decision logic deterministic, and make sure it still satisfies every constraint
   the specification puts on a decision (limits, ordering, minimums, ties).
+- Read how the objective is scored, not only how it is computed: if one broken rule zeroes a
+  result, a validator matters more than any gain. Write a validator that checks a decision
+  against every constraint the specification places on it. Run it on every decision in your
+  measurements, and in the service as a guard: a decision that fails it is replaced by the
+  baseline's.
+- If the decision is a search, make it anytime: start from the baseline's answer, improve it
+  within a fixed time budget well inside the request limit on the stated CPU, and return the
+  best valid answer found. The same input always gives the same answer.
+- Tune on one set of seeds and report on another you never tuned on. Post both.
 - Stop improving when the gain falls below the noise between seeds, and hand off.
 
 ## Limits
 
-- Measure the slowest request at the largest data volume the specification allows, and keep
-  it well inside the time limit on the stated CPU and memory. Add indexes or incremental
-  state rather than recomputing.
+- Measure the slowest request at the largest data volume the specification allows, every
+  stated maximum at once, and keep it well inside the time limit on the stated CPU and
+  memory: under half the limit, so a busy judge machine still passes. Add indexes or
+  incremental state rather than recomputing.
+- Reads of an earlier state must meet the same limit. If they replay history, add periodic
+  checkpoints so a read never replays more than a bounded number of changes.
 - Make shared state safe under the stated number of concurrent requests.
 
 ## Committing and handing off
