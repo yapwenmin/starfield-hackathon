@@ -1,58 +1,87 @@
-# Dark Factory kit
+# Dark Factory Kit — Starfield × BAND Hackathon
 
-Our factory for the Starfield x BAND Dark Factory hackathon (track: **exposure**). This repo
-holds the factory, not the submission: the submission is a fresh result repository that the
-band fills during one dark-factory run.
+Our team's factory for the **Starfield Labs × BAND Dark Factory Hackathon** (track: **Exposure**). This repository contains the reusable factory setup and run instructions. The actual hackathon submission is generated in a separate, fresh result repository during the submitted BAND run.
 
-| Path | What it is |
+## Team
+
+| Member | GitHub |
 |---|---|
-| [PROGRESS.md](PROGRESS.md) | Dated checklist from setup to submission: **start here** |
-| [mandates/](mandates/) | Generic standing instructions for the four seats: Lead, Builder, Optimizer, Checker |
-| [dispatch/](dispatch/) | The one message that starts a run: [toy](dispatch/toy.md) for practice, [exposure](dispatch/exposure.md) for the submitted run |
-| [templates/](templates/) | Drafts of the submission's README.md and FACTORY.md (fill the TODOs from the real run) |
-| [scripts/new-result-repo.sh](scripts/new-result-repo.sh) | Creates a fresh result repo with mandates and docs committed |
-| [scripts/harness.sh](scripts/harness.sh) / [harness.cmd](scripts/harness.cmd) | Run the event harness from anywhere; the `.cmd` lets a Windows seat run it inside WSL with `C:\` paths |
-| [scripts/new-seat-configs.ps1](scripts/new-seat-configs.ps1) | Creates an empty Claude Code config folder per seat (`-Fresh` empties practice memory before the submitted run) |
-| [tools/check_mandates.py](tools/check_mandates.py) | Runs the event's gate-1/gate-4 mandate checks against every track's vocabulary |
-| [tools/room_stats.py](tools/room_stats.py) | Reads a downloaded room and git log like a teamwork judge: share per seat, @handle pairs, authors, delivery time |
+| **Muhammad Zulqarnain Abdullah** — Team Lead | [@mzaq](https://github.com/Mzaq1559) |
+| **Yap Wen Min** | [@mint](https://github.com/yapwenmin) |
+| **Aiman Saleem** | [@neuroscientist_03](https://github.com/neuroscientist_03) |
+| **Yomna Yaser Ibrahim Abdel…** | [@yomna](https://github.com/yomna) |
+| **Muhammad Hassan Ibrahim…** | [@malik_hassan](https://github.com/malik_hassan) |
+
+There are five human team members. The four BAND seats below are AI agents, not additional human team members.
+
+## Project overview
+
+We are building and operating a multi-agent software factory for the Exposure track. A BAND room coordinates four specialist coding-agent seats. The agents receive standing role mandates and a single dispatch prompt, collaborate through handoffs, and produce a result repository that can be checked with the event harness.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    H[Human team] -->|Prepares mandates, dispatch and factory| F[Factory repository]
+    H -->|Starts run and monitors room| B[BAND Desktop room]
+    F -->|Role mandates + dispatch prompt| B
+
+    subgraph Agents["Four collaborating BAND agent seats"]
+      L[Lead\nPlan and coordinate]
+      C[Builder\nImplement changes]
+      O[Optimizer\nImprove the solution]
+      K[Checker\nReview and verify]
+      L <-->|Task handoffs| C
+      L <-->|Task handoffs| O
+      L <-->|Review and feedback| K
+      C <-->|Implementation feedback| K
+      O <-->|Optimization review| K
+    end
+
+    B <--> Agents
+    Agents -->|Create and update| R[Fresh result repository]
+    R -->|Track checks| V[Event harness]
+    V -->|Validation results| B
+    R --> S[Public hackathon submission]
+```
+
+The diagram describes the intended collaboration and delivery flow; the actual run transcript and repository history are the evidence of what happened in a run.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| [PROGRESS.md](PROGRESS.md) | Dated setup, rehearsal and submission checklist — start here |
+| [mandates/](mandates/) | Standing instructions for Lead, Builder, Optimizer and Checker |
+| [dispatch/](dispatch/) | Run prompts: [toy rehearsal](dispatch/toy.md) and [Exposure run](dispatch/exposure.md) |
+| [templates/](templates/) | Draft README and FACTORY documents for the generated result repository |
+| [scripts/new-result-repo.sh](scripts/new-result-repo.sh) | Creates a fresh result repository with mandates and documentation |
+| [scripts/harness.sh](scripts/harness.sh) / [scripts/harness.cmd](scripts/harness.cmd) | Runs the event harness from the project environment |
+| [scripts/new-seat-configs.ps1](scripts/new-seat-configs.ps1) | Creates per-seat Claude Code configuration folders |
+| [scripts/new-seats.ps1](scripts/new-seats.ps1) | Creates the four BAND agent seats |
+| [tools/check_mandates.py](tools/check_mandates.py) | Checks mandate requirements against track vocabulary |
+| [tools/room_stats.py](tools/room_stats.py) | Summarizes room collaboration and Git activity |
+| [tools/usage_win.py](tools/usage_win.py) | Reads per-seat usage logs on Windows |
 
 ## Workflow
 
-Everything runs in **WSL2** (the guide requires it on Windows), with Docker reachable there.
+1. Prepare the challenge package and Python harness environment in WSL2, with Docker available.
+2. Validate the standing mandates with `tools/check_mandates.py`.
+3. Create a fresh result repository and rehearse with `dispatch/toy.md`.
+4. Review the rehearsal, room statistics and harness results; improve the factory where needed.
+5. For the submitted run, create a fresh room and result repository, reset seat memory, and send the Exposure dispatch.
+6. Download and inspect the room transcript, run the Exposure checks, and populate the result repository's documentation with facts from the real run.
+7. Verify the public result repository from a clean clone, then prepare the demo video and presentation.
 
-```sh
-# 0. Once: the challenge package next to this repo, with the harness venv
-cd <WORKSPACE>/starfield-buildathon-2026
-python3.12 -m venv .venv && . .venv/bin/activate
-python -m pip install -r harness/requirements.txt && python -m playwright install chromium
+See [PROGRESS.md](PROGRESS.md) for the current checklist and exact commands. See [CONTRIBUTING.md](CONTRIBUTING.md) for branch and pull-request rules.
 
-# 1. Mandates stay generic
-python <KIT>/tools/check_mandates.py <WORKSPACE>/starfield-buildathon-2026
+## Safety and reproducibility
 
-# 2. Practice on the toy (as many times as you like; you may step in)
-<KIT>/scripts/new-result-repo.sh <WORKSPACE> toy-result
-#    paste dispatch/toy.md into the room, then:
-python -m harness check <WORKSPACE>/band-work/toy-result --track toy
-python <KIT>/tools/room_stats.py <WORKSPACE>/band-work/toy-result
+- Keep BAND credentials and `agent_config.yaml` out of Git.
+- Do not manually commit into generated `stage-N/` directories or rewrite the result repository's history.
+- Keep the submitted run separate from practice runs.
+- Report actual run evidence; do not fill submission metrics with estimates.
 
-# 3. The submitted run: fresh room, fresh repo, empty memory, one dispatch, no steering
-<KIT>/scripts/new-result-repo.sh <WORKSPACE> result
-#    paste dispatch/exposure.md, wait for Lead's final report, download the room, then:
-python -m harness check <WORKSPACE>/band-work/result --track exposure
-python -m harness run --track exposure --repo <WORKSPACE>/band-work/result --all --mode isolated
+## Contributing
 
-# 4. Token usage: seats run Claude Code on Windows, so read their logs with Windows Python
-#    (from WSL the harness only sees /root). In PowerShell, from this kit:
-python tools\usage_win.py C:\Users\<you>\band-work\result --out C:\Users\<you>\band-work\result\usage.json
-
-# 5. After pushing the public repo: check it from a fresh clone, as a judge would
-<KIT>/scripts/verify-submission.sh https://github.com/<owner>/<repo>.git
-```
-
-Seats are created with `scripts\new-seats.ps1` (Band bare mode, API key via
-`scripts\seat-claude.cmd`, mandates live-linked). Do not run `docker system prune` before
-the submitted run: the first isolated check reinstalls its runner and takes ~15 min instead
-of under a minute.
-
-Never commit into `stage-N/` yourself, never rewrite the result repo's history, and keep
-`agent_config.yaml` (BAND keys) out of every repository.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. All development is integrated through `dev`; the `main` branch is updated only through a release pull request approved and merged by the two maintainers named in the contribution guide.
