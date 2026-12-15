@@ -10,42 +10,45 @@ Our team's factory for the **Starfield Labs × BAND Dark Factory Hackathon** (tr
 | **Yap Wen Min** | [@mint](https://github.com/yapwenmin) |
 | **Aiman Saleem** | [@neuroscientist_03](https://github.com/neuroscientist_03) |
 | **Yomna Yaser Ibrahim Abdel…** | [@yomna](https://github.com/yomna) |
-| **Muhammad Hassan Ibrahim…** | [@malik_hassan](https://github.com/malik_hassan) |
+| **Muhammad Hassan Ibrah…** | [@malik_hassan](https://github.com/malik_hassan) |
 
 There are five human team members. The four BAND seats below are AI agents, not additional human team members.
 
 ## Project overview
 
-We are building and operating a multi-agent software factory for the Exposure track. A BAND room coordinates four specialist coding-agent seats. The agents receive standing role mandates and a single dispatch prompt, collaborate through handoffs, and produce a result repository that can be checked with the event harness.
+We are building and operating a multi-agent software factory for the Exposure track. A BAND room coordinates four specialist coding-agent seats. The agents receive standing role mandates and a single dispatch prompt, collaborate through explicit handoffs and reviews, and produce a result repository that is validated with the event harness.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    H[Human team] -->|Prepares mandates, dispatch and factory| F[Factory repository]
-    H -->|Starts run and monitors room| B[BAND Desktop room]
-    F -->|Role mandates + dispatch prompt| B
+    H["Human team"] -->|"Prepare factory and dispatch"| F["Factory repository"]
+    H -->|"Start run"| B["BAND Desktop room"]
+    F -->|"Mandates + track dispatch"| B
 
-    subgraph Agents["Four collaborating BAND agent seats"]
-      L[Lead\nPlan and coordinate]
-      C[Builder\nImplement changes]
-      O[Optimizer\nImprove the solution]
-      K[Checker\nReview and verify]
-      L <-->|Task handoffs| C
-      L <-->|Task handoffs| O
-      L <-->|Review and feedback| K
-      C <-->|Implementation feedback| K
-      O <-->|Optimization review| K
+    subgraph Seats["Four collaborating BAND agent seats"]
+      L["Lead — plans, delegates, coordinates"]
+      BU["Builder — implements scoped work"]
+      O["Optimizer — measures and improves"]
+      C["Checker — independent tests and verdicts"]
+      L -->|"Complete scoped handoffs"| BU
+      L -->|"Optimization work items"| O
+      L -->|"Coverage and review requests"| C
+      BU -->|"Committed revision"| C
+      O -->|"Measured candidate"| C
+      C -->|"ACCEPT / REJECT with evidence"| L
+      C -->|"Findings for correction"| BU
+      C -->|"Validation feedback"| O
     end
 
-    B <--> Agents
-    Agents -->|Create and update| R[Fresh result repository]
-    R -->|Track checks| V[Event harness]
-    V -->|Validation results| B
-    R --> S[Public hackathon submission]
+    B <--> Seats
+    Seats -->|"Build stage folders"| R["Fresh result repository"]
+    R -->|"Track checks"| V["Event harness"]
+    V -->|"Pass/fail evidence"| B
+    R -->|"Verified deliverable"| S["Public hackathon submission"]
 ```
 
-The diagram describes the intended collaboration and delivery flow; the actual run transcript and repository history are the evidence of what happened in a run.
+The intended control loop is **plan → delegate → implement/optimize → independently verify → revise or accept**. Each stage is kept buildable and is checked against the event requirements. The actual room transcript, commits and harness output are the evidence for a completed run.
 
 ## Repository map
 
@@ -73,7 +76,7 @@ The diagram describes the intended collaboration and delivery flow; the actual r
 6. Download and inspect the room transcript, run the Exposure checks, and populate the result repository's documentation with facts from the real run.
 7. Verify the public result repository from a clean clone, then prepare the demo video and presentation.
 
-See [PROGRESS.md](PROGRESS.md) for the current checklist and exact commands. See [CONTRIBUTING.md](CONTRIBUTING.md) for branch and pull-request rules.
+See [PROGRESS.md](PROGRESS.md) for the current checklist and exact commands. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development branch, pull-request and release rules.
 
 ## Safety and reproducibility
 
@@ -84,4 +87,4 @@ See [PROGRESS.md](PROGRESS.md) for the current checklist and exact commands. See
 
 ## Contributing
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. All development is integrated through `dev`; the `main` branch is updated only through a release pull request approved and merged by the two maintainers named in the contribution guide.
+All development changes must go through pull requests targeting `dev`. The `main` branch is reserved for reviewed releases. Only Yap Wen Min and Muhammad Zulqarnain Abdullah may merge a pull request from `dev` into `main`. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
