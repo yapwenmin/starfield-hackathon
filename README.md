@@ -50,6 +50,41 @@ flowchart TD
 
 The intended control loop is **plan → delegate → implement/optimize → independently verify → revise or accept**. Each stage is kept buildable and is checked against the event requirements. The actual room transcript, commits and harness output are the evidence for a completed run.
 
+## Planned features & improvements
+
+The following items are **proposed improvements**, not claims about functionality already implemented. We will prioritize them based on rehearsal results, available time and compatibility with the hackathon's Exposure requirements.
+
+| Planned improvement | Intended outcome |
+|---|---|
+| **Structured agent handoff contracts** | Standardize task scope, expected files, acceptance criteria, dependencies and completion evidence passed between agents. |
+| **Stage-level verification gates** | Require the Checker to run relevant tests and report an evidence-backed ACCEPT/REJECT before work advances. |
+| **Git-based change traceability** | Make it easy to trace each stage's changes, authoring agent, review feedback and final accepted revision. |
+| **Failure recovery and bounded retries** | Define what happens when a stage fails, including actionable feedback, retry limits and escalation to the Lead. |
+| **Run metrics and collaboration reports** | Summarize task completion, handoffs, review cycles, test outcomes, elapsed time and model usage/cost where available. |
+| **Reproducible clean-environment validation** | Verify the generated result from a clean clone/container and preserve the commands and outputs needed to reproduce checks. |
+| **Final submission evidence bundle** | Collect the room transcript, commit history, harness output, architecture notes and demo assets into a clear audit trail. |
+
+## Reference project: EvoGit (AgentX — 1st place, Multi-agent Track)
+
+**EvoGit** is a useful research reference for our project because it also explores collaborative software development by multiple coding agents. It won **1st place in the Multi-agent Track** of the AgentX LLM Agents competition hosted by UC Berkeley RDI. Its approach is notably different: independent agents propose code changes, while coordination emerges through a Git-based version-lineage graph rather than a central coordinator and explicit message passing.
+
+- [EvoGit source code](https://github.com/BillHuang2001/evogit)
+- [AgentX competition results and project summary](https://rdi.berkeley.edu/agentx/)
+
+### How EvoGit relates to our factory
+
+| Dimension | Our Dark Factory | EvoGit |
+|---|---|---|
+| Coordination | BAND room with a Lead coordinating specialist seats | Decentralized agents coordinate through Git history/lineage |
+| Agent roles | Explicit Lead, Builder, Optimizer and Checker mandates | Independent coding agents proposing changes |
+| Handoffs | Explicit task delegation and review feedback | Coordination emerges from shared repository evolution |
+| Verification | Dedicated Checker plus event harness | Research evaluation across software-building tasks |
+| Main emphasis | A repeatable, role-based factory workflow for the Exposure track | Decentralized multi-agent code evolution |
+
+**What we can learn from EvoGit:** preserve clear Git provenance, make agent contributions independently inspectable, and evaluate the resulting software rather than judging collaboration by agent activity alone. We should treat its decentralized Git coordination as an alternative design to study, not copy it blindly: our current BAND workflow intentionally uses a Lead and explicit handoffs.
+
+EvoGit is a reference project, not an implementation dependency or an affiliation. Its award is not an award received by our team.
+
 ## Repository map
 
 | Path | Purpose |
@@ -87,4 +122,4 @@ See [PROGRESS.md](PROGRESS.md) for the current checklist and exact commands. See
 
 ## Contributing
 
-All development changes must go through pull requests targeting `dev`. The `main` branch is reserved for reviewed releases. Only Yap Wen Min and Muhammad Zulqarnain Abdullah may merge a pull request from `dev` into `main`. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+All development changes must go through pull requests targeting `dev`. The `main` branch is reserved for reviewed releases. Only Yap Wen Min and Muhammad Zulqarnain Abdullah may merge PRs from `dev` into `main`. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
