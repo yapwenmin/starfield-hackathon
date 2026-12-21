@@ -35,6 +35,14 @@ check it matches `usage.json`.
 4. Create one room, add all four seats, confirm each answers an `@handle` message.
 5. Paste one job (ours: [`dispatch/exposure.md`] in our factory kit). Send nothing else.
 
+## Using it on a different problem
+
+The mandates name no endpoint, field or error code. To point the factory at another
+problem, change only the job: the specifications, the result repository, the stage order.
+Seats, ownership, handoffs, verdicts and the escalation rule stay as they are. Nothing under
+`mandates/` needs editing, and nothing a seat knows comes from outside `mandates/`: the
+seats run in a mode that loads no personal settings, skills, plugins or memory.
+
 ## Design choices, and why
 
 - **Two building seats, split by concern, not by stage.** Builder owns the contract
@@ -73,9 +81,15 @@ check it matches `usage.json`.
 - TODO: one real example from the submitted run — what was rejected, why, what changed
   (quote the room message ids).
 
+## Reused work
+
+TODO: say what was reused (open-source libraries the band chose, our own earlier tooling in
+`tools/` and `scripts/`, the event's harness). Nothing under `stage-N/` was written by a
+human.
+
 ## What we tried that failed
 
-TODO: from the toy and practice runs (e.g. a mandate wording that made a seat ask the human,
+TODO: at least three entries, each with what happened, what it cost and what changed in the mandates. From the toy and practice runs (e.g. a mandate wording that made a seat ask the human,
 a handoff that pointed at a message instead of carrying the spec, checks run in parallel
 timing out).
 
@@ -93,5 +107,9 @@ timing out).
 | TODO (from `usage.json`) | | | | |
 
 Delivery time (first to last seat message): TODO (`python tools/room_stats.py`).
+
+Human input in the submitted run: one dispatch per run, nothing afterwards (TODO confirm from `room.json`).
+
+Work distribution (commits per seat, from `tools/room_stats.py`): TODO.
 
 Exposure estimate per stage (our seeds, vs our own baseline build): TODO.

@@ -40,7 +40,7 @@ and the service's resource limits.
   stated maximum at once, and keep it well inside the time limit on the stated CPU and
   memory: under half the limit, so a busy judge machine still passes. Add indexes or
   incremental state rather than recomputing.
-- Reads of an earlier state must meet the same limit. If they replay history, add periodic
+- Reads of historical data must meet the same limit. If they replay history, add periodic
   checkpoints so a read never replays more than a bounded number of changes.
 - Make shared state safe under the stated number of concurrent requests.
 
@@ -48,4 +48,5 @@ and the service's resource limits.
 
 Same rules as @builder: your own identity, small commits, no history rewriting, one handoff
 to @checker and @lead with the full committed revision, the measured numbers and what was
-not measured.
+not measured. You write and commit code yourself; do not hand your items to @builder to
+implement, so the work stays shared between seats.

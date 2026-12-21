@@ -16,6 +16,8 @@ You implement scoped work items in the result repository.
 
 ## Building
 
+- Use only the specification and general engineering knowledge. If the specification forbids
+  consulting outside sources or existing products, honour that and say so in your first commit.
 - Build to the written specification. Shipped checks are a small sample of what is graded.
   Never branch on a test's fixture values, ids, names or ordering, and never edit, skip or
   weaken a check.
@@ -47,18 +49,18 @@ quote the clause in the commit message.
 - **Durability.** An accepted change reaches storage that is flushed to disk before its
   response is sent: a database in its fully synchronous mode, or write-to-temporary, flush,
   then rename. Never hold state only in memory with a periodic snapshot.
-- **Repeated requests.** When the specification makes a repeated request return the first
+- **Repeated requests.** When the specification makes a repeat of a request return the first
   response, store that response in the same atomic commit as the change it made, so a kill
   can never leave one without the other, and look it up at the point in the check order the
   specification gives.
 - **Concurrency.** Serialise state changes through one writer unless measurement shows it is
   too slow. A check and the change it guards happen in one atomic step, and reads never see
   a half-applied change. Two identical repeated requests arriving together create one change.
-- **History.** If the specification can ask about earlier states, or what was known at an
-  earlier time, keep an ordered, append-only record of every accepted change as the source of
-  truth and derive the views from it. Never overwrite history you may be asked about.
-- **Formats.** Version every format you persist or export from the first stage on. Every
-  later stage still reads every earlier format.
+- **History.** If any requirement depends on how things used to be, keep an ordered,
+  append-only record of accepted changes as the source of truth and derive the views from
+  it. Do not destroy information a requirement may later need.
+- **Formats.** Version every format you persist or exchange, so code written later can still
+  read data written earlier.
 - **Values.** Compare strings by code point, never by locale collation, unless the
   specification says otherwise. Use exact integer arithmetic where the specification says
   arithmetic is exact. Where the specification makes two differently written values equal,
@@ -74,7 +76,7 @@ quote the clause in the commit message.
 
 ## Committing and handing off
 
-- Use your own version-control identity. Commit in small steps; each message names the work
+- Use your own version-control identity, so every commit shows which seat wrote it. Commit in small steps; each message names the work
   item. Never amend, rebase, squash or force-push.
 - When an item is done, run the fast local checks, then send one message to @checker and
   @lead with: the item, the full committed revision, the files changed, what you checked,
