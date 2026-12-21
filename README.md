@@ -4,8 +4,7 @@ A reusable software-factory kit for the Starfield Labs × BAND Dark Factory Hack
 
 ## Demo and video
 
-- **Demo:** [TODO: add the public result repository or live demo URL]
-- **Video:** [TODO: add the hackathon demo video URL]
+- **Demo:** The generated Exposure application is in progress.
 
 > This repository contains the factory setup, not the generated Exposure application. A run creates a separate result repository.
 
@@ -83,7 +82,7 @@ The Exposure dispatch defines four separate stage folders. Each stage is intende
 ### Setup
 
 1. Clone this repository and place the challenge package beside it.
-2. Create and activate the harness virtual environment at `~/.venvs/band`, with the event harness dependencies installed. **[TODO: add the verified dependency-install command.]**
+2. Install the event harness dependencies as described in the challenge package's documentation.
 3. Confirm Docker and BAND are ready.
 4. On Windows, create the seat configuration folders and seats:
 
@@ -172,4 +171,4 @@ Thanks to **BAND** for the multi-agent coordination platform and **Starfield Lab
 
 ## License
 
-[TODO: add the repository's license. No license file was identified in the inspected project files.]
+No license has been chosen yet.
