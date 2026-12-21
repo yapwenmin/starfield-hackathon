@@ -1,6 +1,6 @@
 # Progress
 
-Our deadline: **end of Wed 16 Dec 2026, Thu 17 at the latest.** Official deadline Mon 21 Dec, 17:00 UTC (buffer only). Tick items as they are done and
+Our deadline: **Mon 21 Dec 2026, 17:00 UTC (18:00 Warsaw), editing locks then.** The earlier Dec 16/17 plan slipped. Aim to start the submitted run by about 09:00 UTC and submit by 15:30 UTC. Tick items as they are done and
 commit this file, so the history shows where we are.
 
 ## 1. Environment (Dec 14–15)
@@ -58,3 +58,12 @@ commit this file, so the history shows where we are.
 | 2026-12-15 | Claude Code updated 2.1.37 → 2.1.346 (Band needs `--bare` and the `auto` permission mode). Lead switched to Sonnet. Tutorial agents (planner/builder/reviewer) deleted to free `@builder`. Four seats created in bare mode with an API key; `agent_config.yaml` keys are now dead |
 | 2026-12-15 | Mandates hardened from a backend review (validation order and strict types, flushed durability, retry responses in the same commit, one writer, append-only history, versioned formats, anytime search with validator guard, checker's reference model, kill/concurrency/volume tests). Second isolated run 47 s (runner cached). Added `tools/usage_win.py`, `scripts/verify-submission.sh` |
 | 2026-12-15 | Toy run 1 in progress. Gate 2 handshake passed (Lead↔Checker). Findings so far: all commits carried one git author (Band's `--git-author-*` is Docker-only) → per-seat launchers `scripts\seats\*.cmd`; the new durability default clashed with a spec allowing memory-only state (Lead resolved it from the clause) → mandates now say the spec beats a default. Spend $2.54 during stage 1 |
+| 2026-12-21 | Mandates reworded to be domain-neutral (no hints of later stages), work-distribution and recovery rules added; templates and `SUBMISSION.md` drafted. Result repo must be public; the kit repo stays separate |
+
+## Remaining order (Mon 21 Dec, UTC)
+
+1. Quick toy run to stage 2: proves @handle exchange both ways and the room download.
+2. Submitted run: fresh room, fresh result repo, empty seat memory, one dispatch, then hands off.
+3. During the run: write FACTORY.md and README.md from real numbers; record the video; build slides.
+4. `room.json` full download, read for credentials; `usage_win.py`; public repo.
+5. Fresh clone: `harness check`, isolated `--all`, each RUN.md by hand. Submit by 15:30.

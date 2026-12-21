@@ -20,4 +20,15 @@ the exposure service stage by stage from a single dispatched job.
 To run a stage, follow its `RUN.md`. The operations dashboard is at `/dashboard` from
 stage 2 onward.
 
-Stages reached: TODO. Video: TODO link.
+Stages reached: TODO. Video: TODO link. Slides: TODO.
+
+## The run in numbers
+
+TODO from the submitted run: stages claimed on the shipped checks, delivery time, rejections
+that changed the work, spend per seat.
+
+## Reuse and honesty
+
+The factory is generic: see "Using it on a different problem" in FACTORY.md. No human wrote
+or edited anything under `stage-N/`. History is as the seats made it, with no rebasing or
+squashing. Reused material is listed in FACTORY.md.

@@ -94,6 +94,8 @@ EvoGit is a reference project, not an implementation dependency or an affiliatio
 | [dispatch/](dispatch/) | Run prompts: [toy rehearsal](dispatch/toy.md) and [Exposure run](dispatch/exposure.md) |
 | [templates/](templates/) | Draft README and FACTORY documents for the generated result repository |
 | [scripts/new-result-repo.sh](scripts/new-result-repo.sh) | Creates a fresh result repository with mandates and documentation |
+| [scripts/publish-result.sh](scripts/publish-result.sh) | Checks and publishes the finished result repository as a new public GitHub repository |
+| [SUBMISSION.md](SUBMISSION.md) | Draft platform form fields, video script and slide outline |
 | [scripts/harness.sh](scripts/harness.sh) / [scripts/harness.cmd](scripts/harness.cmd) | Runs the event harness from the project environment |
 | [scripts/new-seat-configs.ps1](scripts/new-seat-configs.ps1) | Creates per-seat Claude Code configuration folders |
 | [scripts/new-seats.ps1](scripts/new-seats.ps1) | Creates the four BAND agent seats |

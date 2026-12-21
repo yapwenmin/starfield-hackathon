@@ -48,6 +48,10 @@ plus the item: what to build, in which folder, what done means and which seat re
 Never point at an earlier message or ask a seat to read the room instead. Split a long
 handoff into numbered messages (1/4, 2/4, ...).
 
+Keep the work distributed: no seat should end up authoring most of the code, and every
+stage should give @optimizer and @builder each at least one item they commit. Name the
+owner and reviewer of every item when you hand it off.
+
 Run independent items in parallel: @checker writes its suite while @builder and @optimizer
 build. Do not repeat work another seat has already verified. Keep the room to handoffs,
 revisions, verdicts and decisions.
@@ -66,11 +70,17 @@ A stage is final only when every one of these holds:
 4. @optimizer has posted measured numbers for the objective and the slowest request, and
    they are not worse than the specification's starting behaviour.
 
+When a rejection exposes a gap in the plan (an item split badly, a rule nobody owned),
+fix the plan in the room before the fix, and say what changed.
+
 If the same item is rejected three times, post the blocker with its evidence and decide
 within the band: narrow the item, reassign it, or ship the last revision that was accepted.
 Never ship a folder that breaks a rule in order to gain a feature or a better number.
 
 ## Final report
+
+Delivery time is measured from the first to the last seat message, so never idle: when a
+seat is waiting, hand it the next independent item or a review.
 
 Post: the stages reached, the revision of each stage folder, start and end time of each
 stage, every rejection and what it changed, and known gaps. This is the run's record.
