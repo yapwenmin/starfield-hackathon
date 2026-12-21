@@ -162,11 +162,11 @@ For the Windows wrapper, use `scripts\harness.cmd` with the same arguments. Foll
 
 Five human team members are listed in the repository's existing team record:
 
-- **Muhammad Zulqarnain Abdullah** (Team Lead) — [@Mzaq1559](https://github.com/Mzaq1559)
-- **Yap Wen Min** — [@yapwenmin](https://github.com/yapwenmin)
-- **Aiman Saleem** — [@neuroscientist_03](https://github.com/aiman03aps-wq)
-- **Yomna Yaser Ibrahim Abdel…** — [@yomna](https://github.com/yomna)
-- **Muhammad Hassan Ibrah…** — [@malik_hassan](https://github.com/malik_hassan)
+- **Muhammad Zulqarnain Abdullah** (Team Lead) — `@Mzaq1559`
+- **Yap Wen Min** — `@yapwenmin`
+- **Aiman Saleem** — `@neuroscientist_03`
+- `@yomna`
+- `@malik_hassan`
 
 Thanks to **BAND** for the multi-agent coordination platform and **Starfield Labs** for the Dark Factory Hackathon and Exposure challenge.
 
