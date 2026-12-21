@@ -17,7 +17,7 @@ Times are for 21 Dec; submissions close 17:00 UTC. Do the steps in order.
 3. Paste `C:\Users\lite\band-work\DISPATCH-toy.txt` once. Stop watching after stage 2 is final.
 4. Download the room (Band console, Sessions, the room's menu, Download, **Download full session**). Then:
    `python tools\finish_run.py <download> C:\Users\lite\band-work\toy-result`
-5. `python C:\Users\lite\starfield-buildathon-2026\... harness check` for toy: in WSL, `python -m harness check /mnt/c/Users/lite/band-work/toy-result --track toy`.
+5. In WSL, from `starfield-buildathon-2026` with the harness venv active: `python -m harness check /mnt/c/Users/lite/band-work/toy-result --track toy`.
    You need both a reciprocal `@handle` exchange and two or more stage authors.
 6. Write down anything that went wrong in the mandates (not in this run's room). Fix it in the PR branch, nothing else.
 
